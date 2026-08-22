@@ -134,7 +134,6 @@ function normalizeLanguagePcts(langs) {
 function ProjectRoulette({ projects }) {
   const n = projects.length;
   const [index, setIndex] = useState(0);
-  const [paused, setPaused] = useState(false);
   const reduceMotion = useReducedMotion();
   const sectionRef = useRef(null);
 
@@ -145,14 +144,6 @@ function ProjectRoulette({ projects }) {
     },
     [n],
   );
-
-  useEffect(() => {
-    if (n <= 1 || paused || reduceMotion) return;
-    const id = setInterval(() => {
-      setIndex((i) => (i + 1) % n);
-    }, 14000);
-    return () => clearInterval(id);
-  }, [n, paused, reduceMotion]);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -204,25 +195,6 @@ function ProjectRoulette({ projects }) {
                 />
               ))}
             </div>
-            {!reduceMotion && (
-              <button
-                type="button"
-                className="project-roulette-pause"
-                onClick={() => setPaused((p) => !p)}
-                aria-pressed={paused}
-                aria-label={paused ? "Resume autoplay" : "Pause autoplay"}
-              >
-                {paused ? (
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-                    <path d="M8 5v14l11-7z" />
-                  </svg>
-                ) : (
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-                    <path d="M6 4h4v16H6V4zm8 0h4v16h-4V4z" />
-                  </svg>
-                )}
-              </button>
-            )}
           </div>
         )}
 
@@ -267,7 +239,22 @@ function ProjectRoulette({ projects }) {
             >
               <div className="project-roulette-card">
                 <div className="project-roulette-hero">
-                  {project.image ? (
+                  {project.video ? (
+                    <video
+                      className={[
+                        "project-roulette-hero-img",
+                        project.imagePosition === "center" ? "project-roulette-hero-img--center" : "",
+                      ]
+                        .filter(Boolean)
+                        .join(" ")}
+                      src={publicUrl(project.video)}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload={i === 0 ? "auto" : "metadata"}
+                    />
+                  ) : project.image ? (
                     <img
                       className={[
                         "project-roulette-hero-img",
@@ -350,11 +337,62 @@ function ProjectLanguages({ languages }) {
 // Experience entries — collapsed by default, expand on click
 const experiences = [
   {
+    id: "watonomous",
+    role: "Humanoid Perception Lead",
+    org: "WATonomous",
+    meta: "May 2026 – Present · Waterloo, ON",
+    status: "active",
+    image: "/images/watonomous-humanoid.jpg",
+    imageAlt: "WATonomous humanoid robot",
+    bullets: [
+      <>
+        Led a <strong>team of 5+</strong> across SLAM and badminton gameplay perception tasks.
+      </>,
+      <>
+        Developed a bimanual <strong>VR-teleoperation</strong> pipeline using Quest 2 headsets with differential
+        inverse kinematics, closing the loop to 6-DOF arms at a <strong>100Hz solve rate</strong> against 30Hz
+        hand-tracking input.
+      </>,
+      <>
+        Integrated <strong>RTMPose</strong> pose-estimation and an Intel RealSense D455 (30 FPS, depth-colour
+        aligned) as shared perception input for teleop and object detection.
+      </>,
+      <>
+        Built a <strong>sensor-fusion 3D localizer node</strong> using ROS2, fusing camera detections with depth
+        data to compute real-time 3D object positions on the humanoid.
+      </>,
+    ],
+  },
+  {
+    id: "uw-robotics-team",
+    role: "Robotics Software Engineer Intern",
+    org: "University of Waterloo Robotics Team",
+    meta: "May 2026 – August 2026 · Waterloo, ON",
+    status: "completed",
+    image: "/images/uw-robotics-team.jpg",
+    imageAlt: "University of Waterloo Robotics Team with the Mars Rover at competition, lit in UV",
+    bullets: [
+      <>
+        Built and maintained a <strong>ROS2 teleoperation and E-stop safety stack</strong> for a 6-DOF Mars Rover
+        arm using ros2_control, running a <strong>50Hz closed-loop control cycle</strong> through live topic-rate
+        measurement.
+      </>,
+      <>
+        Brought up an <strong>NVIDIA Jetson Orin Nano</strong> on JetPack 6, custom CAN kernel modules, Docker, and
+        ROS2 Humble.
+      </>,
+      <>
+        Built <strong>OMPL-based motion planning</strong> using MoveIt2 and integrated a LeRobot SO-101 leader-arm
+        teleoperation bridge for <strong>5-DOF control</strong>.
+      </>,
+    ],
+  },
+  {
     id: "formula-electric",
     role: "Firmware Engineer",
     org: "University of Waterloo Formula Electric",
     meta: "September 2025 – May 2026 · Waterloo, ON",
-    status: "active",
+    status: "completed",
     image: "/images/formula-electric.png",
     imageAlt: "University of Waterloo Formula Electric car",
     bullets: [
@@ -370,28 +408,6 @@ const experiences = [
         Developed <strong>HIL testing infrastructure</strong> for the PDU, writing automated test scripts in{" "}
         <strong>Python</strong> to validate firmware behavior across multiple input conditions, improving car efficiency
         by 10%.
-      </>,
-    ],
-  },
-  {
-    id: "midnight-sun",
-    role: "Firmware Developer",
-    org: "University of Waterloo Midnight Sun",
-    meta: "September 2025 – January 2026 · Waterloo, ON",
-    status: "completed",
-    image: null,
-    bullets: [
-      <>
-        Maintained reproducible Linux-based build environments using <strong>Docker</strong>, eliminating environment
-        inconsistencies across the firmware team and ensuring consistent build outputs.
-      </>,
-      <>
-        Performed <strong>DAC validation</strong> across multiple input conditions, confirming correct signal output
-        across all tested configurations.
-      </>,
-      <>
-        Assisted in early-stage board simulation using <strong>Jinja</strong> templates to auto-generate hardware
-        configuration files, reducing manual configuration effort.
       </>,
     ],
   },
@@ -433,12 +449,26 @@ const experiences = [
 // Projects (from Devpost, GitHub, etc. — add more here)
 const projects = [
   {
+    id: "crowd-navigation",
+    title: "Real-time Crowd Navigation (SORT + MPC)",
+    image: null,
+    video: "projects/sort-mpc-nav.mp4",
+    imagePosition: "center",
+    description:
+      "SORT tracking feeding an MPC trajectory planner for crowd-aware navigation, deployed on a Jetson AGX Xavier.",
+    link: "https://github.com/allenabraham106/sort-mpc-nav",
+    languages: [
+      { name: "C++", pct: 60 },
+      { name: "Python", pct: 40 },
+    ],
+  },
+  {
     id: "ag-drone",
     title: "Drone Agricultural Path Planner",
     image: "projects/ag-drone.png",
     imagePosition: "center",
     description:
-      "Aerial crop segmentation (UNet) plus weighted A* harvest routes — PyTorch, sim, and a live yield dashboard.",
+      "UNet field segmentation feeding a yield-weighted A* planner — 36 FPS inference, 11-25% more crop yield per cell.",
     link: "https://github.com/allenabraham106/Drone-Agriculture",
     languages: [{ name: "Python", pct: 100 }],
   },
@@ -527,7 +557,7 @@ export default function Home() {
               </h1>
               <p className="hero-subtitle">
                 <AnimatedWords
-                  text={`${site.tagline} I build firmware and focus on how embedded systems sense the world, estimate state, and act in it reliably. Interested in autonomy and the gap between control theory and real hardware.`}
+                  text={`${site.tagline} I build the perception and control systems that let robots sense their environment, estimate state, and act reliably in the real world. Currently focused on humanoid perception and the gap between control theory and real hardware.`}
                   stagger={0.03}
                   delay={0.55}
                 />

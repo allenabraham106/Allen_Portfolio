@@ -3,7 +3,7 @@
 export const site = {
   name: "Allen Abraham",
   title: "Allen Abraham | Portfolio",
-  tagline: "Applied Math & ECE (Controls & Communication) @ Waterloo.",
+  tagline: "Applied Math @ Waterloo, specializing in Controls and Communications.",
   email: "allenabraham59k@gmail.com",
   avatar: "https://avatars.githubusercontent.com/u/112788997?v=4",
   // Resume: filename in public/ folder, or full URL (e.g. Google Drive)
@@ -49,15 +49,6 @@ export const social = [
 export const currentFocus = [
   {
     status: "active",
-    title: "Real-Time Humanoid Navigation (SORT + MPC)",
-    summary:
-      "Developing a hybrid tracking and receding-horizon control framework for humanoid navigation in crowd environments.",
-    description:
-      "Pinning raw perception data to a SORT tracker (Kalman filtering + Hungarian matching) to estimate pedestrian velocity vectors, feeding real-time constraints into a non-linear optimizer (CasADi / C++) to minimize trajectory jerk and predictively avoid dynamic collisions.",
-    tags: ["C++", "Python", "MPC", "State Estimation", "CasADi"],
-  },
-  {
-    status: "active",
     title: "Adversarial Drone Racing Simulation (MARL & Self-Play)",
     summary:
       "Building a high-speed 3D drone interception simulation in MuJoCo.",
@@ -79,15 +70,15 @@ export const currentFocus = [
 export const techStackCategories = [
   {
     title: "Languages",
-    skills: ["Python", "C++", "C", "TypeScript", "JavaScript"],
+    skills: ["Python", "C++", "C", "Embedded C", "Bash"],
   },
   {
-    title: "Frameworks & web",
-    skills: ["React", "HTML & CSS"],
+    title: "Robotics & AI",
+    skills: ["ROS2", "MoveIt2", "ros2_control", "MuJoCo", "Gazebo", "RViz", "YOLO", "TensorRT", "OpenCV", "PyTorch"],
   },
   {
     title: "Tools & embedded",
-    skills: ["Git", "Docker", "STM32", "Jinja"],
+    skills: ["Git", "Docker", "STM32", "Jinja", "NVIDIA JetPack", "UART", "SPI", "CAN", "I2C"],
   },
   {
     title: "CAD & design",

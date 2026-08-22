@@ -12,6 +12,11 @@ import {
   SiStmicroelectronics,
   SiJinja,
   SiAutodesk,
+  SiGnubash,
+  SiPytorch,
+  SiOpencv,
+  SiNvidia,
+  SiRos,
 } from "react-icons/si";
 import { TbCube, TbCubeUnfolded } from "react-icons/tb";
 
@@ -47,6 +52,11 @@ const SKILL_CONTENT = {
   Docker: <SiDocker {...iconProps} />,
   STM32: <SiStmicroelectronics {...iconProps} />,
   Jinja: <SiJinja {...iconProps} />,
+  Bash: <SiGnubash {...iconProps} />,
+  PyTorch: <SiPytorch {...iconProps} />,
+  OpenCV: <SiOpencv {...iconProps} />,
+  "NVIDIA JetPack": <SiNvidia {...iconProps} />,
+  ROS2: <SiRos {...iconProps} />,
   // Placeholder marks (Tabler) — forced white to read like light brand marks on dark pills
   OnShape: <TbCubeUnfolded {...cadIconProps} />,
   SolidWorks: <TbCube {...cadIconProps} />,

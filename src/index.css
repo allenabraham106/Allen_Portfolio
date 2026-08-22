@@ -871,27 +871,6 @@ a.hero-quirk-code:hover {
   box-shadow: 0 0 12px rgba(168, 85, 247, 0.45);
 }
 
-.project-roulette-pause {
-  flex-shrink: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2rem;
-  height: 2rem;
-  padding: 0;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.5);
-  color: rgba(255, 255, 255, 0.92);
-  transition: background var(--transition), color var(--transition), border-color var(--transition);
-}
-
-.project-roulette-pause:hover {
-  background: rgba(0, 0, 0, 0.62);
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.22);
-}
-
 /* Side navigation */
 .project-roulette-arrow {
   position: absolute;
