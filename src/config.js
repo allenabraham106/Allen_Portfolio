@@ -74,11 +74,23 @@ export const techStackCategories = [
   },
   {
     title: "Robotics & AI",
-    skills: ["ROS2", "MoveIt2", "ros2_control", "MuJoCo", "Gazebo", "RViz", "YOLO", "TensorRT", "OpenCV", "PyTorch"],
+    skills: [
+      "ROS2",
+      "MoveIt2",
+      "ros2_control",
+      "MuJoCo",
+      "Gazebo",
+      "RViz",
+      "NVIDIA Isaac Lab",
+      "YOLO",
+      "TensorRT",
+      "OpenCV",
+      "PyTorch",
+    ],
   },
   {
     title: "Tools & embedded",
-    skills: ["Git", "Docker", "STM32", "Jinja", "NVIDIA JetPack", "UART", "SPI", "CAN", "I2C"],
+    skills: ["Git", "Docker", "Linux", "NVIDIA JetPack", "STM32", "CAN", "Jinja"],
   },
   {
     title: "CAD & design",

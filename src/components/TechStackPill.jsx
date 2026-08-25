@@ -17,6 +17,7 @@ import {
   SiOpencv,
   SiNvidia,
   SiRos,
+  SiLinux,
 } from "react-icons/si";
 import { TbCube, TbCubeUnfolded } from "react-icons/tb";
 
@@ -57,6 +58,7 @@ const SKILL_CONTENT = {
   OpenCV: <SiOpencv {...iconProps} />,
   "NVIDIA JetPack": <SiNvidia {...iconProps} />,
   ROS2: <SiRos {...iconProps} />,
+  Linux: <SiLinux {...iconProps} />,
   // Placeholder marks (Tabler) — forced white to read like light brand marks on dark pills
   OnShape: <TbCubeUnfolded {...cadIconProps} />,
   SolidWorks: <TbCube {...cadIconProps} />,

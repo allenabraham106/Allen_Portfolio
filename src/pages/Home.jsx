@@ -346,12 +346,13 @@ const experiences = [
     imageAlt: "WATonomous humanoid robot",
     bullets: [
       <>
-        Led a <strong>team of 5+</strong> across SLAM and badminton gameplay perception tasks.
+        Owned the development of a bimanual <strong>VR-teleoperation</strong> pipeline using Quest 2 headsets with
+        differential inverse kinematics, driving 6-DOF arms at a <strong>100Hz solve rate</strong> against 30Hz
+        hand-tracking input.
       </>,
       <>
-        Developed a bimanual <strong>VR-teleoperation</strong> pipeline using Quest 2 headsets with differential
-        inverse kinematics, closing the loop to 6-DOF arms at a <strong>100Hz solve rate</strong> against 30Hz
-        hand-tracking input.
+        Fixed <strong>inverse-kinematics instability</strong> near singular arm poses by retuning solver damping,
+        cutting tip-tracking error down to a stable <strong>0.05m</strong>.
       </>,
       <>
         Integrated <strong>RTMPose</strong> pose-estimation and an Intel RealSense D455 (30 FPS, depth-colour
@@ -359,7 +360,7 @@ const experiences = [
       </>,
       <>
         Built a <strong>sensor-fusion 3D localizer node</strong> using ROS2, fusing camera detections with depth
-        data to compute real-time 3D object positions on the humanoid.
+        data to compute real-time 3D birdie positions for the humanoid's badminton perception pipeline.
       </>,
     ],
   },
@@ -373,17 +374,17 @@ const experiences = [
     imageAlt: "University of Waterloo Robotics Team with the Mars Rover at competition, lit in UV",
     bullets: [
       <>
-        Built and maintained a <strong>ROS2 teleoperation and E-stop safety stack</strong> for a 6-DOF Mars Rover
-        arm using ros2_control, running a <strong>50Hz closed-loop control cycle</strong> through live topic-rate
-        measurement.
+        Engineered and maintained a <strong>ROS2 teleoperation and E-stop safety stack</strong> for a 6-DOF Mars
+        Rover arm using ros2_control, running a <strong>50Hz closed-loop control cycle</strong> through live
+        topic-rate measurement.
       </>,
       <>
-        Brought up an <strong>NVIDIA Jetson Orin Nano</strong> on JetPack 6, custom CAN kernel modules, Docker, and
-        ROS2 Humble.
+        Set up an <strong>NVIDIA Jetson Orin Nano</strong> on JetPack 6, custom CAN kernel modules, Docker, and ROS2
+        Humble for the arm's control stack.
       </>,
       <>
-        Built <strong>OMPL-based motion planning</strong> using MoveIt2 and integrated a LeRobot SO-101 leader-arm
-        teleoperation bridge for <strong>5-DOF control</strong>.
+        Implemented <strong>OMPL-based motion planning</strong> using MoveIt2 and integrated a LeRobot SO-101
+        leader-arm teleoperation bridge for <strong>5-DOF control</strong>.
       </>,
     ],
   },
@@ -397,17 +398,9 @@ const experiences = [
     imageAlt: "University of Waterloo Formula Electric car",
     bullets: [
       <>
-        Designed and deployed <strong>STM32-based firmware</strong> in C for real-time cooling control over{" "}
-        <strong>CAN</strong>, integrating sensor inputs and driver feedback, increasing vehicle reliability by 15%.
-      </>,
-      <>
-        Implemented low-level peripheral configuration including <strong>ADC, DAC, GPIO, and timers</strong> on STM32
-        microcontrollers to interface with temperature and analog sensors.
-      </>,
-      <>
-        Developed <strong>HIL testing infrastructure</strong> for the PDU, writing automated test scripts in{" "}
-        <strong>Python</strong> to validate firmware behavior across multiple input conditions, improving car efficiency
-        by 10%.
+        Designed and deployed <strong>STM32-based FreeRTOS firmware</strong> in C for real-time cooling control over{" "}
+        <strong>CAN</strong>, and built <strong>HIL testing infrastructure</strong> for the PDU with automated
+        Python test scripts.
       </>,
     ],
   },
