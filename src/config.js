@@ -1,99 +1,49 @@
-// Edit your details here — used across the portfolio
+// Edit your details here. Everything on the site reads from this file and src/data/.
 
 export const site = {
   name: "Allen Abraham",
-  title: "Allen Abraham | Portfolio",
-  tagline: "Applied Math @ Waterloo, specializing in Controls and Communications.",
-  email: "allenabraham59k@gmail.com",
-  avatar: "https://avatars.githubusercontent.com/u/112788997?v=4",
-  // Resume: filename in public/ folder, or full URL (e.g. Google Drive)
+  // Filename in public/, or a full URL
   resumeUrl: "Allen_Resume_Robotics.pdf",
-};
-
-/**
- * Optional personality bits (inspired by dense “readme” portfolios). Set any
- * top-level field to `null` to hide it.
- *
- * More ideas you can add later (no code needed until you want them):
- * - Fake `ssh user.github.io` line that copies your email to clipboard on click
- * - Waterloo degree “completion %” joke next to tagline
- * - Webring nav (← prev · ring · next →)
- * - `Last built` from CI injecting `VITE_BUILD_TIME` at build time
- * - Keyboard shortcut (press `?`) for section jump cheatsheet
- */
-export const quirks = {
-  /** One-line interests / identity tags */
-  identityBracket: "[firmware · robotics · perception · autonomy]",
-  /** Fake shell + résumé link — set to `null` to hide */
-  terminalHint: null,
-  /** Quote above the copyright line */
-  footerQuote: {
-    text: "Once you know what failure feels like, determination chases success.",
-    cite: "Kobe Bryant",
-  },
-  /** Optional footer line — set to `null` to hide */
-  carbonNote: null,
+  docsUrl: "https://pioneerhumanoid.ca/",
 };
 
 export const social = [
-  { href: "https://www.linkedin.com/in/allenabraham106/", label: "LinkedIn", icon: "LinkedIn" },
-  { href: "https://github.com/allenabraham106", label: "GitHub", icon: "GitHub" },
-  { href: "https://x.com/allenk_Abraham", label: "X", icon: "X" },
+  { href: "https://github.com/allenabraham106", label: "GitHub" },
+  { href: "https://www.linkedin.com/in/allenabraham106/", label: "LinkedIn" },
+  { href: "https://x.com/allenk_Abraham", label: "X" },
 ];
 
-// Tech stack — languages & tools you're comfortable with (edit to match your resume)
 /**
- * Active builds — status: "active" | "up-next"
- * summary = what it is; description = the tech stack / approach
+ * The photo strip on the home page.
+ * To add one: drop the file in public/images/ and add a line here.
  */
-export const currentFocus = [
+export const photos = [
   {
-    status: "active",
-    title: "Adversarial Drone Racing Simulation (MARL & Self-Play)",
-    summary:
-      "Building a high-speed 3D drone interception simulation in MuJoCo.",
-    description:
-      "Implementing multi-agent reinforcement learning (MARL) with asymmetric self-play curricula. Training a Defender drone to learn active perception constraints — keeping a target bounded in a simulated camera frame under aggressive high-G banking turns — while dealing with injected sensor latency and partial observability.",
-    tags: ["MuJoCo", "Reinforcement Learning", "PyTorch", "Simulation", "MARL"],
+    src: "images/pioneer-humanoid.jpg",
+    alt: "The Pioneer humanoid hanging from a hoist in the workshop",
+    caption: "Pioneer, on the hoist",
+    width: 900,
+    height: 1318,
   },
   {
-    status: "up-next",
-    title: "Spatial Intelligence & Grasp Planning (6DOF + 3DGS)",
-    summary:
-      "Transitioning a 6DOF robotic arm from static geometric pipelines to a vision-only, real-time spatial mapping stack.",
-    description:
-      "Utilizing 3D Gaussian Splatting (3DGS) and COLMAP to reconstruct dense 3D environments from a single moving camera feed, enabling the system to extract explicit object geometries and plan collision-free manipulation paths.",
-    tags: ["3DGS", "COLMAP", "Computer Vision", "ROS2", "6DOF Manipulation"],
-  },
-];
-
-export const techStackCategories = [
-  {
-    title: "Languages",
-    skills: ["Python", "C++", "C", "Embedded C", "Bash"],
+    src: "images/uw-robotics-team.jpg",
+    alt: "The Waterloo robotics team behind their Mars rover at night under purple light",
+    caption: "Rover night mission with the UW Robotics Team",
+    width: 1600,
+    height: 1200,
   },
   {
-    title: "Robotics & AI",
-    skills: [
-      "ROS2",
-      "MoveIt2",
-      "ros2_control",
-      "MuJoCo",
-      "Gazebo",
-      "RViz",
-      "NVIDIA Isaac Lab",
-      "YOLO",
-      "TensorRT",
-      "OpenCV",
-      "PyTorch",
-    ],
+    src: "images/watonomous-humanoid.jpg",
+    alt: "A Pioneer robot arm and camera on a stand outside the engineering building",
+    caption: "One arm, out for some air",
+    width: 1031,
+    height: 1543,
   },
   {
-    title: "Tools & embedded",
-    skills: ["Git", "Docker", "Linux", "NVIDIA JetPack", "STM32", "CAN", "Jinja"],
-  },
-  {
-    title: "CAD & design",
-    skills: ["OnShape", "SolidWorks", "Fusion 360"],
+    src: "images/forge-robotics.png",
+    alt: "FORGE Robotics members around their competition robot, number 4421",
+    caption: "FORGE, FRC 4421",
+    width: 1024,
+    height: 774,
   },
 ];

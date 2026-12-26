@@ -1,0 +1,114 @@
+import { site } from "../config";
+import { watonomous } from "./watonomous";
+
+/**
+ * Experience and projects. `teaser` is the line on the card.
+ * `paragraphs` and everything else show in the window that opens when you click it.
+ * A role with `work` also shows those projects on its card, and as tabs in its window.
+ */
+
+/** Shown as photo squares. The first one is the wide one. */
+export const experience = [
+  {
+    slug: "watonomous",
+    title: "Humanoid Director",
+    org: "WATonomous",
+    dates: "May 2026 to now",
+    teaser: "Leading 50+ members building Pioneer, on the way to Canada's first undergraduate humanoid.",
+    paragraphs: [
+      "I lead 50+ members across perception, controls, robot learning and mechanical, and set the roadmap for Pioneer.",
+      "My own work is mostly perception and robot learning. Each tab is one piece of it.",
+    ],
+    image: "images/wato-team.jpg",
+    position: "50% 20%",
+    alt: "The WATonomous team making W signs with their hands around a two-armed robot",
+    link: site.docsUrl,
+    linkLabel: "Learn more about the Pioneer humanoid",
+    work: watonomous,
+  },
+  {
+    slug: "mars-rover",
+    title: "Robotics Software Engineer Intern",
+    org: "University of Waterloo Robotics Team",
+    dates: "May to August 2026",
+    teaser: "Making the Mars rover's arm safe to drive.",
+    paragraphs: [
+      "I built and maintained the teleoperation and E-stop safety software for the rover's 6-DOF arm, and added motion planning with MoveIt2.",
+    ],
+    tools: "ROS2, ros2_control, MoveIt2, Docker, CAN",
+    image: "images/uw-robotics-team.jpg",
+    alt: "The robotics team behind their Mars rover at night under purple light",
+    position: "46% 50%",
+  },
+  {
+    slug: "formula-electric",
+    title: "Firmware Engineer",
+    org: "University of Waterloo Formula Electric",
+    dates: "September 2025 to May 2026",
+    teaser: "Keeping an electric race car cool.",
+    paragraphs: [
+      "I wrote the real-time cooling control. It runs on an STM32 and talks to the rest of the car over CAN. Python tests check it on the real hardware.",
+    ],
+    tools: "C, FreeRTOS, STM32, CAN, Python",
+    image: "images/formula-electric.png",
+    alt: "The Formula Electric race car from behind, with a Canadian flag on its wing",
+    position: "45% 50%",
+  },
+  {
+    slug: "forge-robotics",
+    title: "Design Team Lead",
+    org: "FORGE Robotics, FRC 4421",
+    dates: "May 2023 to June 2025",
+    teaser: "Where I started: robot parts, CAD and competitions.",
+    paragraphs: [
+      "I 3D printed and refined parts for our competition robots, and ran CAD workshops for 20+ younger students.",
+      "We ranked in the top 20 nationally and qualified for the FIRST Robotics World Championship.",
+    ],
+    tools: "OnShape, Fusion 360, SolidWorks",
+    image: "images/forge-robotics.png",
+    alt: "FORGE members around their competition robot, number 4421",
+    position: "35% 50%",
+  },
+];
+
+export const projects = [
+  {
+    slug: "crowd-navigation",
+    title: "Real-time crowd navigation",
+    teaser: "A robot that steers around people.",
+    video: "projects/sort-mpc-nav.mp4",
+    image: "projects/sort-mpc-nav.jpg",
+    alt: "Crowd navigation demo",
+    paragraphs: [
+      "SORT tracks the people around the robot, and an MPC planner picks a path around them. The robot is simulated.",
+      "Person detection runs on a Jetson AGX Xavier, where TensorRT cut it from 38.1 to 20.7 ms per frame.",
+    ],
+    tools: "ROS2, C++, Python",
+    link: "https://github.com/allenabraham106/sort-mpc-nav",
+    linkLabel: "Code on GitHub",
+  },
+  {
+    slug: "farm-drone",
+    title: "Drone path planner for farms",
+    teaser: "Flight plans that follow the crops.",
+    image: "projects/ag-drone.png",
+    alt: "Drone path planner output",
+    paragraphs: [
+      "A UNet segments the field at 36 FPS, then a yield-weighted A* plans the flight, for 11 to 25% more crop yield per cell.",
+    ],
+    tools: "Python",
+    link: "https://github.com/allenabraham106/Drone-Agriculture",
+    linkLabel: "Code on GitHub",
+  },
+  {
+    slug: "line-tracking-robot",
+    title: "Line-tracking robot",
+    teaser: "Follows a line, and finds it again when lost.",
+    image: "projects/super-mega-robot.png",
+    alt: "The line-tracking robot",
+    paragraphs: ["It follows coloured lines, recovers when it loses them, and works out where it is again. Built for UTRA."],
+    tools: "C++, Python",
+    link: "https://devpost.com/software/goon-machine",
+    linkLabel: "See it on Devpost",
+  },
+];

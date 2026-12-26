@@ -1,14 +1,14 @@
-# Project images
+# Project media
 
-Extracted from `Portfolio.pdf` (embedded images). Wired in `src/pages/Home.jsx` via each project’s `image` field.
+Wired up in `src/data/watonomous.js` (humanoid work) and `src/data/work.js` (everything else).
 
-| File | Source |
-|------|--------|
-| `behaviourly.png` | [Devpost — Landing Page screenshot](https://devpost.com/software/behaviourly) (official gallery image) |
-| `carevoice.jpg` | Custom Branch / CareVoice UI screenshot (centered hero) |
-| `license-plate-recognition.png` | PDF page 3 — detection view with **red bounding boxes** |
-| `super-mega-robot.png` | PDF page 2 |
-| `forge-frc.png` | PDF page 1 (FRC / FORGE — not used on a project card yet) |
-| `uw-formula-electric.png` | PDF page 4 (bottom third — not used on a project card yet) |
+| File | What it is |
+|------|------------|
+| `pioneer-home-demo.mp4` | Full PioneerHome demo, with sound. The robot's walk is animated. |
+| `pioneer-slam.mp4` | Pioneer SLAM film, computed offline from a race car recording |
+| `whole-body-reach.mp4` | Reaching policy, simulation only. From `reach.gif` on the team repo's `whole-body-reach` branch. |
+| `pioneernet-vs-dinov3.mp4` | PioneerNet and DINOv3 side by side, simulation only. From WATonomous/humanoid-docs PR 67. |
+| `pioneernet-<room>.jpg` | The four unseen test rooms, cropped from the test scene grid in the same PR. |
+| `sort-mpc-nav.mp4` | Crowd navigation. The robot is simulated. Its poster is cropped to hide a white strip in the recording. |
 
-If Behaviourly / CareVoice look swapped, exchange those two filenames or re-export from the PDF.
+A `.jpg` with the same name as a video is its poster frame.
