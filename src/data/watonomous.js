@@ -1,5 +1,5 @@
 /**
- * What I worked on as Humanoid Director, in display order. Shown inside that role's card and window.
+ * What I worked on as Humanoid Co-director, in display order. Shown inside that role's card and window.
  * Keep the numbers and their limits together: each `limit` line says what a result does not show.
  */
 export const watonomous = [

@@ -11,7 +11,7 @@ import { watonomous } from "./watonomous";
 export const experience = [
   {
     slug: "watonomous",
-    title: "Humanoid Director",
+    title: "Humanoid Co-director",
     org: "WATonomous",
     dates: "May 2026 to now",
     teaser: "Leading 50+ members building Pioneer, on the way to Canada's first undergraduate humanoid.",
