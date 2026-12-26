@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { photos } from "../config";
 import { publicUrl } from "../lib/publicUrl";
 
-/** A strip you can swipe or step through. Photos keep their own shape. */
+/** A strip you can swipe, click or step through. Photos keep their own shape. */
 export default function Photos() {
   const strip = useRef(null);
   const [ends, setEnds] = useState({ start: true, end: false });
@@ -20,10 +20,14 @@ export default function Photos() {
     };
   }, []);
 
-  function step(direction) {
+  /** Slide to the next or previous photo. `loop` goes back to the first one after the last. */
+  function step(direction, loop = false) {
     const el = strip.current;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollBy({ left: direction * el.clientWidth * 0.7, behavior: still ? "auto" : "smooth" });
+    const lefts = [...el.children].map((li) => li.offsetLeft - el.children[0].offsetLeft);
+    let left = direction > 0 ? lefts.find((x) => x > el.scrollLeft + 8) : lefts.findLast((x) => x < el.scrollLeft - 8);
+    if (loop && ends.end) left = 0;
+    el.scrollTo({ left: left ?? el.scrollWidth, behavior: still ? "auto" : "smooth" });
   }
 
   return (
@@ -32,8 +36,24 @@ export default function Photos() {
         {photos.map((p) => (
           <li key={p.src} style={{ "--ratio": p.width / p.height }}>
             <figure>
-              <img src={publicUrl(p.src)} alt={p.alt} width={p.width} height={p.height} loading="lazy" />
-              <figcaption>{p.caption}</figcaption>
+              {/* A shortcut for the pointer. The buttons below do the same for the keyboard. */}
+              <img
+                src={publicUrl(p.src)}
+                alt={p.alt}
+                width={p.width}
+                height={p.height}
+                loading="lazy"
+                onClick={() => step(1, true)}
+              />
+              <figcaption>
+                {p.link ? (
+                  <a href={p.link} target="_blank" rel="noopener noreferrer">
+                    {p.caption}
+                  </a>
+                ) : (
+                  p.caption
+                )}
+              </figcaption>
             </figure>
           </li>
         ))}
@@ -43,7 +63,7 @@ export default function Photos() {
           Back
         </button>
         <button type="button" onClick={() => step(1)} disabled={ends.end}>
-          More photos
+          Next
         </button>
       </div>
     </section>

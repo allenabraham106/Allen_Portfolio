@@ -212,11 +212,13 @@ button {
 }
 
 .strip img {
+  cursor: pointer;
   width: 100%;
   height: auto;
 }
 
 .strip figcaption {
+  text-wrap: balance;
   margin-top: 0.6rem;
   color: var(--soft);
   font-size: 0.9375rem;

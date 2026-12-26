@@ -15,9 +15,23 @@ export const social = [
 
 /**
  * The photo strip on the home page.
- * To add one: drop the file in public/images/ and add a line here.
+ * To add one: drop the file in public/images/ and add a line here. `link` is optional.
  */
 export const photos = [
+  {
+    src: "images/pioneer-with-wilson.jpg",
+    alt: "A tilted selfie of two people on either side of the Pioneer humanoid, its white helmet and visor between them",
+    caption: "Pioneer with Wilson, WATonomous Team Captain and Humanoid Co-director, and me",
+    width: 1600,
+    height: 1200,
+  },
+  {
+    src: "images/building-pioneer.jpg",
+    alt: "A tilted selfie of six teammates around the Pioneer humanoid, laid out in pieces on the workshop floor",
+    caption: "Building Canada’s First Undergraduate Humanoid",
+    width: 1600,
+    height: 1200,
+  },
   {
     src: "images/pioneer-humanoid.jpg",
     alt: "The Pioneer humanoid hanging from a hoist in the workshop",
@@ -26,24 +40,46 @@ export const photos = [
     height: 1318,
   },
   {
-    src: "images/uw-robotics-team.jpg",
-    alt: "The Waterloo robotics team behind their Mars rover at night under purple light",
-    caption: "Rover night mission with the UW Robotics Team",
+    src: "images/circ-rover.jpg",
+    alt: "A six-wheeled Mars rover with an arm and antenna dish on cracked badlands ground, under a hazy low sun",
+    caption: "UW Robotics rover at CIRC 2026, Drumheller",
+    link: "https://uwroboticsmarketing.github.io/",
     width: 1600,
     height: 1200,
   },
   {
-    src: "images/watonomous-humanoid.jpg",
-    alt: "A Pioneer robot arm and camera on a stand outside the engineering building",
-    caption: "One arm, out for some air",
-    width: 1031,
-    height: 1543,
+    src: "images/eve-leads.jpg",
+    alt: "A selfie of four people beside WATonomous's car, which carries a rack of cameras and a LiDAR on its roof",
+    caption: "With the WATonomous EVE leads",
+    width: 1600,
+    height: 900,
   },
   {
-    src: "images/forge-robotics.png",
-    alt: "FORGE Robotics members around their competition robot, number 4421",
-    caption: "FORGE, FRC 4421",
-    width: 1024,
-    height: 774,
+    src: "images/kbbq-friends.jpg",
+    alt: "Seven friends smiling around a grill table at a Korean barbecue restaurant",
+    caption: "Normal day of big backing with friends",
+    width: 1600,
+    height: 1000,
+  },
+  {
+    src: "images/forge-since-15.jpg",
+    alt: "Five FORGE 4421 teammates holding old game pieces, one wearing a traffic cone as a hat, between two competition robots",
+    caption: "Building robots since 15",
+    width: 1600,
+    height: 1004,
+  },
+  {
+    src: "images/maker-faire.jpg",
+    alt: "Six people lined up against WATonomous's car on a sunny day, beside a WATO banner and a robot arm on a stand",
+    caption: "Waterloo Maker Faire with the WATonomous leads",
+    width: 1500,
+    height: 1000,
+  },
+  {
+    src: "images/pioneer-arms.jpg",
+    alt: "Someone smiling with their hands on Pioneer's two arms, mounted on a stand under a depth camera, with a teammate behind",
+    caption: "Pioneer, back when it was all arms",
+    width: 1200,
+    height: 1600,
   },
 ];
