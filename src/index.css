@@ -194,43 +194,84 @@ button {
 /* Photos */
 
 .photos {
+  --photo: min(34rem, 72vh);
+  display: grid;
+  grid-template: "back strip next" auto ". count ." auto / 3.5rem minmax(0, 1fr) 3.5rem;
   margin-top: 5rem;
 }
 
+/* One photo fills the strip, so it always stops with a photo in the middle */
 .strip {
+  grid-area: strip;
   display: flex;
-  gap: 1rem;
   overflow-x: auto;
-  scroll-snap-type: x proximity;
+  scroll-snap-type: x mandatory;
   scrollbar-width: none;
 }
 
 .strip li {
-  flex: none;
-  scroll-snap-align: start;
-  width: min(calc(26rem * var(--ratio)), 84vw);
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
 }
 
 .strip img {
   cursor: pointer;
+  display: block;
   width: 100%;
-  height: auto;
+  height: var(--photo);
+  object-fit: contain;
+  object-position: bottom;
 }
 
 .strip figcaption {
   text-wrap: balance;
-  margin-top: 0.6rem;
+  margin-top: 0.75rem;
   color: var(--soft);
   font-size: 0.9375rem;
+  text-align: center;
 }
 
-.strip-controls {
-  display: flex;
-  gap: 1.5rem;
-  margin-top: 0.75rem;
+.photo-count {
+  grid-area: count;
+  color: var(--soft);
+  font-size: 0.875rem;
+  text-align: center;
 }
 
-.strip-controls button,
+.arrow {
+  align-self: start;
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  /* Level with the middle of the photo, not the caption */
+  margin-top: calc(var(--photo) / 2 - 1.5rem);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+}
+
+.arrow:hover {
+  color: var(--blade);
+}
+
+.arrow-back {
+  grid-area: back;
+}
+
+.arrow-next {
+  grid-area: next;
+  justify-self: end;
+}
+
+.arrow path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+}
+
 .text-button {
   min-height: 2.75rem;
   padding: 0;
@@ -240,12 +281,6 @@ button {
   text-decoration-color: var(--blade);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.22em;
-}
-
-.strip-controls button:disabled {
-  color: var(--soft);
-  text-decoration-color: transparent;
-  cursor: default;
 }
 
 /* Demos inside a window */
@@ -704,7 +739,17 @@ body:has(.window[open]) {
     margin: 0;
   }
 
-  .strip li {
-    width: min(calc(20rem * var(--ratio)), 84vw);
+  /* No room beside the photo, so the arrows sit either side of the count */
+  .photos {
+    --photo: 80vw;
+    grid-template: "strip strip strip" auto "back count next" auto / 3rem 1fr 3rem;
+  }
+
+  .arrow {
+    margin-top: 0.25rem;
+  }
+
+  .photo-count {
+    align-self: center;
   }
 }

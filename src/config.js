@@ -64,7 +64,7 @@ export const photos = [
   {
     src: "images/forge-since-15.jpg",
     alt: "Five FORGE 4421 teammates holding old game pieces, one wearing a traffic cone as a hat, between two competition robots",
-    caption: "Building robots since 15",
+    caption: "Where it all started, with the FORGE 4421 crew",
     width: 1600,
     height: 1004,
   },

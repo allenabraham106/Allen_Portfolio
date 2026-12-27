@@ -79,7 +79,7 @@ export default function Home() {
       <section className="hello">
         <h2>Say hello</h2>
         <p>
-          Come talk to me about robots, or your favourite Bleach arc. I&rsquo;m on{" "}
+          Come talk to me about robots. I&rsquo;m on{" "}
           {social.map((s, i) => (
             <span key={s.href}>
               {i > 0 && (i === social.length - 1 ? " and " : ", ")}
