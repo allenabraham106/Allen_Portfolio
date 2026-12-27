@@ -133,10 +133,133 @@ button {
   text-decoration: none;
 }
 
-.nav a:hover {
+.flash {
+  position: relative;
+  display: inline-block;
+}
+
+.flash-word {
+  display: inline-block;
+}
+
+.nav a:hover .flash-word {
   text-decoration: underline;
   text-decoration-color: var(--blade);
   text-decoration-thickness: 3px;
+}
+
+/* The afterimage: two halves of the word, cut on a slant */
+.flash::before,
+.flash::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  color: var(--blade);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flash::before {
+  clip-path: polygon(-20% -10%, 120% -10%, 120% 38%, -20% 62%);
+}
+
+.flash::after {
+  clip-path: polygon(-20% 62%, 120% 38%, 120% 110%, -20% 110%);
+}
+
+/* The slash: a thin blade, pointed at both ends */
+.flash-slash {
+  position: absolute;
+  inset: calc(50% - 0.2rem) -1.1rem auto;
+  height: 0.4rem;
+  background: var(--blade);
+  clip-path: polygon(0 70%, 65% 0, 100% 30%, 60% 100%);
+  opacity: 0;
+  rotate: -14deg;
+  pointer-events: none;
+}
+
+/* The link itself never moves, so the pointer can't fall off it halfway */
+@media (prefers-reduced-motion: no-preference) {
+  .nav a:is(:hover, :focus-visible) .flash-word {
+    animation: flash-step 0.5s linear;
+  }
+
+  .nav a:is(:hover, :focus-visible) .flash::before {
+    animation: afterimage 0.6s linear;
+    --drift: -1.1rem;
+  }
+
+  .nav a:is(:hover, :focus-visible) .flash::after {
+    animation: afterimage 0.6s linear;
+    --drift: 1.1rem;
+  }
+
+  .nav a:is(:hover, :focus-visible) .flash-slash {
+    animation: slash 0.5s linear;
+  }
+
+  @keyframes slash {
+    0%,
+    12% {
+      opacity: 1;
+      /* Grows from its left tip */
+      transform: translateX(-50%) scaleX(0);
+    }
+    26%,
+    55% {
+      opacity: 1;
+      transform: none;
+    }
+    100% {
+      opacity: 0;
+      transform: scaleY(0);
+    }
+  }
+
+  @keyframes flash-step {
+    12% {
+      opacity: 1;
+      transform: translateX(-0.35rem) skewX(16deg);
+    }
+    20%,
+    50% {
+      opacity: 0;
+    }
+    20% {
+      transform: translateX(-2.5rem) skewX(40deg) scaleX(1.5);
+    }
+    50% {
+      transform: translateX(2.5rem) skewX(-40deg) scaleX(1.5);
+    }
+    62% {
+      opacity: 1;
+      transform: translateX(0.5rem) skewX(-16deg);
+    }
+    75% {
+      transform: none;
+    }
+  }
+
+  @keyframes afterimage {
+    0%,
+    11% {
+      opacity: 0;
+      transform: none;
+    }
+    14% {
+      opacity: 1;
+      transform: none;
+    }
+    55% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+      transform: translateX(var(--drift));
+    }
+  }
 }
 
 /* Home */
