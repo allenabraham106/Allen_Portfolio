@@ -33,11 +33,11 @@ export const photos = [
     height: 1200,
   },
   {
-    src: "images/pioneer-humanoid.jpg",
-    alt: "The Pioneer humanoid hanging from a hoist in the workshop",
-    caption: "Pioneer, on the hoist",
-    width: 900,
-    height: 1318,
+    src: "images/pioneer-handshake.jpg",
+    alt: "Allen smiling and holding the Pioneer humanoid's hand while it hangs from a hoist in the workshop",
+    caption: "Pioneer, Canada’s first undergraduate humanoid",
+    width: 1200,
+    height: 1600,
   },
   {
     src: "images/circ-rover.jpg",
