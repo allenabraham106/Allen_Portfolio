@@ -76,9 +76,9 @@ export const photos = [
     height: 1000,
   },
   {
-    src: "images/pioneer-arms.jpg",
-    alt: "Someone smiling with their hands on Pioneer's two arms, mounted on a stand under a depth camera, with a teammate behind",
-    caption: "Pioneer, back when it was all arms",
+    src: "images/travel-bridge.jpg",
+    alt: "The Ben Franklin Bridge in Philadelphia, silhouetted against an orange and blue sunset, seen from a highway with a dark car alongside",
+    caption: "Always traveling to new places",
     width: 1200,
     height: 1600,
   },
