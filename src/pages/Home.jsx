@@ -35,7 +35,7 @@ export default function Home() {
         <div className="home-text">
           <h1>I teach robots to see and move.</h1>
           <p>
-            I&rsquo;m the <OpenLink item={role}>Humanoid Co-director at WATonomous</OpenLink>, where 50+ of us are building
+            I&rsquo;m the <OpenLink item={role}>Humanoid Director at WATonomous</OpenLink>, where 50+ of us are building
             Pioneer, on the way to Canada&rsquo;s first undergraduate humanoid.
           </p>
           <p>

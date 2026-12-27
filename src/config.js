@@ -21,7 +21,7 @@ export const photos = [
   {
     src: "images/pioneer-with-wilson.jpg",
     alt: "A tilted selfie of two people on either side of the Pioneer humanoid, its white helmet and visor between them",
-    caption: "Pioneer with Wilson, WATonomous Team Captain and Humanoid Co-director, and me",
+    caption: "Pioneer with Wilson, WATonomous Team Captain, and me",
     width: 1600,
     height: 1200,
   },
