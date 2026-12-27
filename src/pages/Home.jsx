@@ -3,10 +3,10 @@ import { useLocation, useNavigationType } from "react-router-dom";
 import AsciiRobot from "../components/AsciiRobot";
 import { ProjectCards, RoleCards } from "../components/Cards";
 import Crescent from "../components/Crescent";
-import Photos from "../components/Photos";
+import Carousel from "../components/Carousel";
 import Shove from "../components/Shove";
 import Window, { OpenLink } from "../components/Window";
-import { site, social } from "../config";
+import { photos, site, social } from "../config";
 import { experience, projects } from "../data/work";
 
 const role = experience[0];
@@ -74,7 +74,7 @@ export default function Home() {
         <ProjectCards items={projects} />
       </section>
 
-      <Photos />
+      <Carousel photos={photos} />
 
       <section className="hello">
         <h2>Say hello</h2>

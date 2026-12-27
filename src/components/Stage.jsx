@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { publicUrl } from "../lib/publicUrl";
+import Carousel from "./Carousel";
 
 const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -60,10 +61,5 @@ function RoomsStage({ media }) {
 export default function Stage({ media }) {
   if (media.type === "video") return <VideoStage media={media} />;
   if (media.type === "rooms") return <RoomsStage media={media} />;
-  return (
-    <figure className="stage">
-      <img src={publicUrl(media.src)} alt={media.label} />
-      <figcaption>{media.caption}</figcaption>
-    </figure>
-  );
+  return <Carousel photos={media.photos} label={media.label} />;
 }

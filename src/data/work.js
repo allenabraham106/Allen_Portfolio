@@ -22,12 +22,33 @@ export const experience = [
     image: "images/pioneer-team.jpg",
     position: "50% 68%",
     alt: "The Pioneer team around the humanoid, holding a Pioneer Humanoid banner outside the Sedra Student Design Centre",
-    // The window shows this instead of the card's photo
+    // The window shows these instead of the card's photo
     media: {
-      type: "image",
-      src: "images/pioneer-demo.jpg",
-      label: "WATonomous members showing Pioneer, on its hoist, to Mary Wells, Dean of Engineering at the University of Waterloo",
-      caption: "Showing Pioneer to Mary Wells, Dean of Engineering.",
+      type: "photos",
+      label: "Pioneer team photos",
+      photos: [
+        {
+          src: "images/pioneer-team-f26.jpg",
+          alt: "The Pioneer team gathered around the humanoid with a signed Pioneer Humanoid banner, outside the Sedra Student Design Centre",
+          caption: "Fall 2026 final team photo.",
+          width: 1600,
+          height: 1066,
+        },
+        {
+          src: "images/pioneer-openai.jpg",
+          alt: "Two presenters in black WATonomous hoodies beside a slide titled Perception, with the Pioneer humanoid on its hoist next to them",
+          caption: "Presenting Pioneer at WATO x OpenAI.",
+          width: 1600,
+          height: 1066,
+        },
+        {
+          src: "images/pioneer-demo.jpg",
+          alt: "WATonomous members showing Pioneer, on its hoist, to Mary Wells, Dean of Engineering at the University of Waterloo",
+          caption: "Showing Pioneer to Mary Wells, Dean of Engineering.",
+          width: 1600,
+          height: 1066,
+        },
+      ],
     },
     link: site.docsUrl,
     linkLabel: "Learn more about the Pioneer humanoid",

@@ -357,10 +357,34 @@ button {
 }
 
 .photo-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
   grid-area: count;
   color: var(--soft);
   font-size: 0.875rem;
   text-align: center;
+}
+
+.photo-count button {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  /* Balances the button, so the count stays in the middle */
+  margin-right: -2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.photo-count button:hover {
+  color: var(--blade);
+}
+
+.photo-count path {
+  fill: currentColor;
 }
 
 .arrow {
@@ -721,6 +745,16 @@ body:has(.window[open]) {
 
 .window h2 {
   margin-bottom: 0.3rem;
+}
+
+/* In a window the photo takes the full width, so the arrows go underneath */
+.window .photos {
+  grid-template: "strip strip strip" auto "back count next" auto / 3rem 1fr 3rem;
+  margin-top: 0;
+}
+
+.window .arrow {
+  margin-top: 0;
 }
 
 /* Pictures fill the window at their own shape, and the window scrolls if it needs to */
