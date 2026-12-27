@@ -307,7 +307,6 @@ export default function Shove({ policy }) {
           </button>
         )}
         <p role="status">
-          {phase === "still" && "About a 2 MB download."}
           {phase === "failed" && "The simulation didn’t load. Check your connection, then try again."}
           {phase === "standing" && (line || "Drag sideways across it. The longer the drag, the harder the shove.")}
           {phase === "fallen" && line}
