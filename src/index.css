@@ -296,41 +296,6 @@ button {
   margin-bottom: 0.4rem;
 }
 
-.reach strong {
-  margin-right: 0.35rem;
-  font: 2.25rem/1 var(--display);
-}
-
-.reach {
-  position: relative;
-  display: grid;
-  align-content: end;
-  height: 13rem;
-  padding: 1.25rem 1.5rem;
-  border: 1px solid var(--line);
-}
-
-.reach-quarter,
-.reach-error {
-  position: absolute;
-  top: 45%;
-  left: 50%;
-  border-radius: 50%;
-  translate: -50% -50%;
-}
-
-.reach-quarter {
-  width: 2.388cm;
-  height: 2.388cm;
-  border: 2px solid var(--ink);
-}
-
-.reach-error {
-  width: 0.8cm;
-  height: 0.8cm;
-  background: var(--blade);
-}
-
 /* Sections */
 
 .band {
@@ -687,16 +652,6 @@ body:has(.window[open]) {
 
   .rooms {
     grid-template-columns: 1fr 1fr;
-  }
-
-  /* Room for the label to wrap below the coin */
-  .reach {
-    height: 16rem;
-  }
-
-  .reach-quarter,
-  .reach-error {
-    top: 35%;
   }
 
   .roles,

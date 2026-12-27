@@ -75,7 +75,7 @@ export const watonomous = [
     title: "Whole-body reaching",
     summary: "One policy that puts the hands on target while the body keeps its balance.",
     media: {
-      type: "reach",
+      type: "video",
       loop: true,
       src: "projects/whole-body-reach.mp4",
       poster: "projects/whole-body-reach.jpg",
