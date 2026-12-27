@@ -14,9 +14,9 @@ export const experience = [
     title: "Humanoid Director",
     org: "WATonomous",
     dates: "May 2026 to now",
-    teaser: "Leading 50+ members building Pioneer, on the way to Canada's first undergraduate humanoid.",
+    teaser: "Leading 40+ members building Pioneer, on the way to Canada's first undergraduate humanoid.",
     paragraphs: [
-      "I lead 50+ members across perception, controls, robot learning and mechanical, and set the roadmap for Pioneer.",
+      "I lead 40+ members across perception, controls, robot learning and mechanical, and set the roadmap for Pioneer.",
       "My own work is mostly perception and robot learning. Each tab is one piece of it.",
     ],
     image: "images/pioneer-team.jpg",
