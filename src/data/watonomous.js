@@ -95,10 +95,13 @@ export const watonomous = [
     title: "Perception and teleop",
     summary: "The plumbing that lets the robot see things, and lets us drive its arms.",
     media: {
-      type: "image",
-      src: "images/watonomous-humanoid.jpg",
-      label: "A Pioneer robot arm and camera on a stand outside the engineering building",
-      caption: "A Pioneer arm outside the engineering building.",
+      type: "video",
+      loop: true,
+      src: "projects/birdie-tracking.mp4",
+      poster: "projects/birdie-tracking.jpg",
+      ratio: "16 / 9",
+      label: "A badminton rally in a gym, with a yellow ring following the birdie and a line showing its path",
+      caption: "Tracking the birdie through a rally. The line is where it has just been.",
     },
     paragraphs: [
       "I built ROS2 nodes that find a badminton birdie in 3D, track human pose and run the wrist camera.",

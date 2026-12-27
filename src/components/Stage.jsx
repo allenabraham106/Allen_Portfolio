@@ -1,12 +1,27 @@
+import { useEffect, useRef } from "react";
 import { publicUrl } from "../lib/publicUrl";
 
 const still = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** Short silent clips loop by themselves. Longer films wait for a click and keep their sound. */
+/** Every video starts as it opens. Short clips loop silently, longer films keep their sound. */
 function VideoStage({ media }) {
+  const video = useRef(null);
+
+  useEffect(() => {
+    const el = video.current;
+    if (still()) return;
+    el.play().catch((error) => {
+      // Browsers can refuse to start sound by themselves, for example when someone arrives by a direct link.
+      if (error.name !== "NotAllowedError") return;
+      el.muted = true;
+      el.play().catch(() => {});
+    });
+  }, []);
+
   return (
     <figure className="stage">
       <video
+        ref={video}
         src={publicUrl(media.src)}
         poster={publicUrl(media.poster)}
         aria-label={media.label}
@@ -15,8 +30,7 @@ function VideoStage({ media }) {
         playsInline
         muted={media.loop}
         loop={media.loop}
-        autoPlay={media.loop && !still()}
-        preload={media.loop ? "auto" : "none"}
+        preload="auto"
       />
       <figcaption>{media.caption}</figcaption>
     </figure>
