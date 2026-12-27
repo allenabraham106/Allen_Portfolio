@@ -1,3 +1,4 @@
+import { useEffect, useRef } from "react";
 import { publicUrl } from "../lib/publicUrl";
 import { OpenLink } from "./Window";
 
@@ -39,13 +40,44 @@ export function RoleCards({ jobs }) {
   );
 }
 
-/** Projects: a picture, a title and one line. */
+/** A silent clip that loops while it is on screen. It stays a still picture if motion is turned off. */
+function CardVideo({ clip }) {
+  const video = useRef(null);
+
+  useEffect(() => {
+    const el = video.current;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) el.play().catch(() => {});
+      else el.pause();
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <video
+      ref={video}
+      src={publicUrl(clip.video)}
+      poster={publicUrl(clip.poster)}
+      preload="none"
+      muted
+      loop
+      playsInline
+      disablePictureInPicture
+      tabIndex={-1}
+      aria-hidden="true"
+    />
+  );
+}
+
+/** Projects: a picture or a clip, a title and one line. */
 export function ProjectCards({ items }) {
   return (
     <ul className="projects">
       {items.map((p) => (
         <li key={p.slug}>
-          <img src={publicUrl(p.image)} alt="" />
+          {p.card ? <CardVideo clip={p.card} /> : <img src={publicUrl(p.image)} alt="" />}
           <h3>
             <OpenLink item={p} />
           </h3>

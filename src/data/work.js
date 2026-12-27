@@ -84,6 +84,8 @@ export const projects = [
     title: "Real-time crowd navigation",
     teaser: "A robot that steers around people.",
     video: "projects/sort-mpc-nav.mp4",
+    // A short, small cut that loops on the card
+    card: { video: "projects/sort-mpc-nav-card.mp4", poster: "projects/sort-mpc-nav-card.jpg" },
     image: "projects/sort-mpc-nav.jpg",
     alt: "Crowd navigation demo",
     paragraphs: [
@@ -98,8 +100,10 @@ export const projects = [
     slug: "farm-drone",
     title: "Drone path planner for farms",
     teaser: "Flight plans that follow the crops.",
-    image: "projects/ag-drone.png",
-    alt: "Drone path planner output",
+    video: "projects/farm-drone.mp4",
+    image: "projects/farm-drone.jpg",
+    alt: "The planner flying a drone across a field map, keeping to the green high-yield areas",
+    card: { video: "projects/farm-drone.mp4", poster: "projects/farm-drone.jpg" },
     paragraphs: [
       "A UNet segments the field at 36 FPS, then a yield-weighted A* plans the flight, for 11 to 25% more crop yield per cell.",
     ],
