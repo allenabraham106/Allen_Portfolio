@@ -6,7 +6,7 @@ import Crescent from "../components/Crescent";
 import Carousel from "../components/Carousel";
 import Shove from "../components/Shove";
 import Window, { OpenLink } from "../components/Window";
-import { photos, site, social } from "../config";
+import { photos, social } from "../config";
 import { experience, projects } from "../data/work";
 
 const role = experience[0];
@@ -51,12 +51,6 @@ export default function Home() {
         <div className="home-robot">
           <Crescent className="crescent" />
           <AsciiRobot />
-          <p className="robot-note">
-            This is Pioneer. Move over it, or click to cut it.{" "}
-            <a href={site.docsUrl} target="_blank" rel="noopener noreferrer">
-              Learn more about the humanoid
-            </a>
-          </p>
         </div>
 
         <div className="home-more">

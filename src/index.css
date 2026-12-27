@@ -309,12 +309,6 @@ button {
   cursor: crosshair;
 }
 
-.robot-note {
-  margin-top: 1.25rem;
-  text-align: center;
-  font-size: 0.9375rem;
-}
-
 /* Photos */
 
 .photos {
@@ -478,6 +472,11 @@ button {
 .band {
   margin-top: 6rem;
   scroll-margin-top: 5.5rem;
+}
+
+/* The shove demo already leaves two lines free below it */
+.home + .band {
+  margin-top: 3.25rem;
 }
 
 /* Spaced capitals, like the WATonomous logo */
@@ -828,6 +827,10 @@ body:has(.window[open]) {
   .band {
     margin-top: 4.5rem;
     scroll-margin-top: 1.5rem;
+  }
+
+  .home + .band {
+    margin-top: 2rem;
   }
 
   .nav {
