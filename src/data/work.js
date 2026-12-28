@@ -56,7 +56,7 @@ export const experience = [
   },
   {
     slug: "mars-rover",
-    title: "Robotics Software Engineer Intern",
+    title: "Robotics Software Developer Intern",
     org: "University of Waterloo Robotics Team",
     dates: "May to August 2026",
     teaser: "Making the Mars rover's arm safe to drive.",
@@ -70,7 +70,7 @@ export const experience = [
   },
   {
     slug: "formula-electric",
-    title: "Firmware Engineer",
+    title: "Firmware Developer",
     org: "University of Waterloo Formula Electric",
     dates: "September 2025 to May 2026",
     teaser: "Keeping an electric race car cool.",
