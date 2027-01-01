@@ -1,0 +1,193 @@
+<mujoco model="pioneer_whole_body_humanoid_gripper">
+  <compiler angle="radian"/>
+
+  <option timestep="0.005" integrator="implicitfast"/>
+
+  <worldbody>
+    <geom name="floor" size="20 20 0.1" type="plane" contype="0" friction="0.8"/>
+    <body name="base">
+      <joint name="root" type="free"/>
+      <body name="base_link" pos="0 0 -0.847917" quat="0.707107 0 0 0.707107">
+        <inertial pos="0 -1e-06 0.848982" quat="0.499986 0.500014 0.499986 0.500014" mass="4.6735" diaginertia="0.0502475 0.050078 0.00804196"/>
+        <geom size="0.0925 0.0661945 0.0628475" pos="0 -3e-06 0.844653" type="box" conaffinity="0" friction="0.8"/>
+        <body name="torso" pos="0 0 0.916917">
+          <inertial pos="-0.003962 0.003402 0.305928" quat="0.708279 -0.0260159 -0.0414259 0.704236" mass="5.1662" diaginertia="0.118631 0.0778503 0.0627211"/>
+          <joint name="waist_yaw" pos="0 0 0" axis="0 0 1" range="-1.5708 1.5708" actuatorfrclimited="false" actuatorfrcrange="-60 60" armature="0.01"/>
+          <geom size="0.163325 0.146969 0.244" pos="0 0.025199 0.244" type="box" conaffinity="0" friction="0.8"/>
+          <body name="neck_link" pos="0 0 0.364">
+            <inertial pos="5.4e-05 0.003233 0.089908" quat="0.705928 -0.0398214 0.0406052 0.705996" mass="0.1994" diaginertia="0.000635741 0.000592885 0.000398853"/>
+            <geom size="0.092959 0.08466 0.098473" pos="1e-06 -0.00166 0.098473" type="box" conaffinity="0" friction="0.8"/>
+            <body name="head" pos="0 0 0.196946">
+              <inertial pos="0.000111 -0.013322 0.017692" quat="0.993291 -0.115574 -0.000764079 0.00388397" mass="0.5348" diaginertia="0.00204798 0.00183916 0.00166271"/>
+              <geom size="0.089479 0.100764 0.121352" pos="3e-06 0.000371 0.036406" type="box" conaffinity="0" friction="0.8"/>
+            </body>
+          </body>
+          <body name="r_arm_link1" pos="-0.1633 0.0001 0.378">
+            <inertial pos="-0.09612 0.002027 1e-06" quat="0.537124 0.537065 0.459912 0.459934" mass="1.3298" diaginertia="0.00371123 0.00331212 0.0016377"/>
+            <joint name="joint1" pos="0 0 0" axis="1 0 0" range="-2.3038 1.7802" actuatorfrclimited="false" actuatorfrcrange="-53 53" armature="0.01"/>
+            <geom size="0.086 0.0680785 0.0680785" pos="-0.085025 -0.0001 0" type="box" conaffinity="0" friction="0.8"/>
+            <body name="r_arm_link2" pos="-0.116 0.0428 -0.0002">
+              <inertial pos="3e-06 -0.030136 -0.074856" quat="0.693956 -0.14269 0.140721 0.691565" mass="0.789" diaginertia="0.00200397 0.00195111 0.00109176"/>
+              <joint name="joint2" pos="0 0 0" axis="0 -1 0" range="-1.5708 0.3491" actuatorfrclimited="false" actuatorfrcrange="-53 53" armature="0.01"/>
+              <geom size="0.0581985 0.0599995 0.0856165" pos="-2.5e-05 -0.035879 -0.030483" type="box" conaffinity="0" friction="0.8"/>
+              <body name="r_arm_link3" pos="0 -0.036 -0.1163">
+                <inertial pos="-0.001853 0.002899 -0.144" quat="0.999723 -0.0180362 0.00937067 -0.0118424" mass="0.8487" diaginertia="0.00427688 0.00403524 0.000855728"/>
+                <joint name="joint3" pos="0 0 0" axis="0 0 -1" range="-1.3963 3.7263" actuatorfrclimited="false" actuatorfrcrange="-22 22" armature="0.01"/>
+                <geom size="0.049969 0.0500005 0.1173" pos="-1.9e-05 0.000121 -0.1171" type="box" conaffinity="0" friction="0.8"/>
+                <body name="r_arm_link4" pos="-0.0253 0 -0.1846">
+                  <inertial pos="0.0232 -8.3e-05 -0.079476" quat="0.535675 0.465113 0.454559 0.538607" mass="0.6014" diaginertia="0.000778942 0.000708339 0.000690382"/>
+                  <joint name="joint4" pos="0 0 0" axis="-1 0 0" range="-1.7453 2.3126" actuatorfrclimited="false" actuatorfrcrange="-22 22" armature="0.01"/>
+                  <geom size="0.049 0.049 0.065" pos="0.023025 0.000121 -0.0423" type="box" conaffinity="0" friction="0.8"/>
+                  <body name="r_arm_link5" pos="0.023 0 -0.1075">
+                    <inertial pos="6.8e-05 0.004519 -0.083449" quat="0.706532 0.0290359 -0.0288644 0.706496" mass="0.213" diaginertia="0.000680661 0.000669147 0.000179266"/>
+                    <joint name="joint5" pos="0 0 0" axis="0 0 1" range="-4.3284 1.316" actuatorfrclimited="false" actuatorfrcrange="-22 22" armature="0.01"/>
+                    <geom size="0.0475 0.0458295 0.08025" pos="-2.6e-05 0.001671 -0.080201" type="box" conaffinity="0" friction="0.8"/>
+                    <body name="r_arm_link6" pos="0 0 -0.128">
+                      <inertial pos="0.000115 0.008002 -0.071606" quat="0.710036 -0.0502243 0.0492141 0.700646" mass="0.3086" diaginertia="0.000702507 0.000548334 0.000332635"/>
+                      <joint name="joint6" pos="0 0 0" axis="0 1 0" range="-6.2832 6.2832" actuatorfrclimited="false" actuatorfrcrange="-0.73 0.73" armature="0.01"/>
+                      <geom size="0.086125 0.0604015 0.0711455" pos="-2.6e-05 -0.014902 -0.044117" type="box" conaffinity="0" friction="0.8"/>
+                      <body name="r_arm_link7" pos="-0.061073 0.013525 -0.178213">
+                        <inertial pos="0.001198 -0.006433 0.036908" quat="0.698519 -0.0295339 -0.0259063 0.714513" mass="0.0634" diaginertia="7.70179e-05 7.4388e-05 1.05428e-05"/>
+                        <geom size="0.0200005 0.0217195 0.0679505" pos="0 -4e-06 0" type="box" conaffinity="0" friction="0.8"/>
+                      </body>
+                      <body name="r_arm_link8" pos="0.061023 0.000479 -0.178213">
+                        <inertial pos="-0.001202 0.006319 0.036922" quat="0.698284 0.0288414 0.0265752 0.714746" mass="0.0635" diaginertia="7.70359e-05 7.44223e-05 1.05645e-05"/>
+                        <geom size="0.0200015 0.0217145 0.0679505" pos="0 9e-06 0" type="box" conaffinity="0" friction="0.8"/>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+          <body name="l_arm_link1" pos="0.1633 0.0001 0.378">
+            <inertial pos="0.096121 0.002027 1e-06" quat="0.459907 0.459938 0.537121 0.537069" mass="1.3298" diaginertia="0.00371117 0.00331206 0.00163767"/>
+            <joint name="joint1L" pos="0 0 0" axis="-1 0 0" range="-2.3038 1.7802" actuatorfrclimited="false" actuatorfrcrange="-53 53" armature="0.01"/>
+            <geom size="0.086 0.0680785 0.0680785" pos="0.085025 -0.0001 0" type="box" conaffinity="0" friction="0.8"/>
+            <body name="l_arm_link2" pos="0.116 0.0088 -0.0002">
+              <inertial pos="-6.3e-05 0.003858 -0.071808" quat="0.694214 -0.139775 0.141216 0.6918" mass="0.789" diaginertia="0.00179619 0.00174947 0.000915966"/>
+              <joint name="joint2l" pos="0 0 0" axis="0 -1 0" range="-0.3491 1.5708" actuatorfrclimited="false" actuatorfrcrange="-53 53" armature="0.01"/>
+              <geom size="0.0581985 0.0599995 0.0856165" pos="2.5e-05 -0.001879 -0.030483" type="box" conaffinity="0" friction="0.8"/>
+              <body name="l_arm_link3" pos="0 -0.002 -0.1173">
+                <inertial pos="0.001853 0.002892 -0.142983" quat="0.999719 -0.0181202 -0.00933332 0.0120693" mass="0.8487" diaginertia="0.00427569 0.00403436 0.000855448"/>
+                <joint name="joint3l" pos="0 0 0" axis="0 0 -1" range="-3.7263 1.3963" actuatorfrclimited="false" actuatorfrcrange="-22 22" armature="0.01"/>
+                <geom size="0.049969 0.0500005 0.1173" pos="1.9e-05 0.000121 -0.1161" type="box" conaffinity="0" friction="0.8"/>
+                <body name="l_arm_link4" pos="0.0253 0 -0.1836">
+                  <inertial pos="-0.023224 -9.3e-05 -0.079475" quat="0.45462 0.540098 0.535125 0.463956" mass="0.6014" diaginertia="0.000779214 0.000708342 0.000690074"/>
+                  <joint name="joint4l" pos="0 0 0" axis="1 0 0" range="-2.3126 1.7453" actuatorfrclimited="false" actuatorfrcrange="-22 22" armature="0.01"/>
+                  <geom size="0.049 0.049 0.065" pos="-0.023025 0.000121 -0.0423" type="box" conaffinity="0" friction="0.8"/>
+                  <body name="l_arm_link5" pos="-0.023 0 -0.1692">
+                    <inertial pos="-6.5e-05 0.004556 -0.02174" quat="0.70641 0.0288799 -0.0290585 0.706616" mass="0.2131" diaginertia="0.000680988 0.000669463 0.000179292"/>
+                    <joint name="joint5l" pos="0 0 0" axis="0 0 1" range="-1.316 4.3284" actuatorfrclimited="false" actuatorfrcrange="-22 22" armature="0.01"/>
+                    <geom size="0.0475 0.0458295 0.08025" pos="2.6e-05 0.001696 -0.018458" type="box" conaffinity="0" friction="0.8"/>
+                    <body name="l_arm_link6" pos="0 0 -0.066257">
+                      <inertial pos="-0.000115 0.00803 -0.071642" quat="0.700631 -0.0494093 0.0503927 0.710025" mass="0.3084" diaginertia="0.000701752 0.000547571 0.000332638"/>
+                      <joint name="joint6l" pos="0 0 0" axis="0 1 0" range="-6.2832 6.2832" actuatorfrclimited="false" actuatorfrcrange="-0.73 0.73" armature="0.01"/>
+                      <geom size="0.086125 0.0604015 0.0711455" pos="2.6e-05 -0.014877 -0.044117" type="box" conaffinity="0" friction="0.8"/>
+                      <body name="l_arm_link7" pos="0.061073 0.01355 -0.178213">
+                        <inertial pos="-0.001198 -0.006433 0.036908" quat="0.714513 0.0259063 0.0295339 0.698519" mass="0.0634" diaginertia="7.70179e-05 7.4388e-05 1.05428e-05"/>
+                        <geom size="0.0200005 0.0217195 0.0679505" pos="0 -4e-06 0" type="box" conaffinity="0" friction="0.8"/>
+                      </body>
+                      <body name="l_arm_link8" pos="-0.061023 0.000504 -0.178213">
+                        <inertial pos="0.001202 0.006319 0.036922" quat="0.714746 -0.0265752 -0.0288414 0.698284" mass="0.0635" diaginertia="7.70359e-05 7.44223e-05 1.05645e-05"/>
+                        <geom size="0.0200015 0.0217145 0.0679505" pos="0 9e-06 0" type="box" conaffinity="0" friction="0.8"/>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="l_hip_pitch_link" pos="0.084 0 0.847917">
+          <inertial pos="0.057476 0.057049 -5.8e-05" quat="0.659709 0.667188 -0.22749 -0.260561" mass="1.3125" diaginertia="0.00249762 0.00241384 0.00114287"/>
+          <joint name="Hip_F_L" pos="0 0 0" axis="-1 0 0" range="-0.3491 1.5708" actuatorfrclimited="false" actuatorfrcrange="-222 222" armature="0.269568" frictionloss="2.22"/>
+          <geom size="0.057987 0.07005 0.048974" pos="0.059487 0.038047 8.3e-05" type="box" conaffinity="0" friction="0.8"/>
+          <body name="l_hip_roll_link" pos="0.069 0 0">
+            <inertial pos="0.003259 0.018948 -0.076596" quat="0.821227 -0.260283 0.262342 0.434759" mass="1.5837" diaginertia="0.00509512 0.00473197 0.0018628"/>
+            <joint name="Hip_A_L" pos="0 0 0" axis="0 -1 0" range="-0.1745 1.0472" actuatorfrclimited="false" actuatorfrcrange="-120 120" armature="0.231219" frictionloss="4.7"/>
+            <geom size="0.055535 0.076949 0.0880715" pos="0.000463 0.027948 -0.048045" type="box" conaffinity="0" friction="0.8"/>
+            <body name="l_thigh" pos="-0.001 0 -0.1305">
+              <inertial pos="-0.008506 -0.000412 -0.180456" quat="0.711221 0.0429907 0.0410091 0.700453" mass="2.8299" diaginertia="0.0321413 0.0316922 0.0037644"/>
+              <joint name="Hip_R_L" pos="0 0 0" axis="0 0 1" range="-0.5236 1.5708" actuatorfrclimited="false" actuatorfrcrange="-120 120" armature="0.231219" frictionloss="4.7"/>
+              <geom size="0.0589 0.0489925 0.1544" pos="-0.0094 -1.1e-05 -0.152017" type="box" conaffinity="0" friction="0.8"/>
+              <body name="l_shank_foot" pos="0 0 -0.2615">
+                <inertial pos="-0.005932 0.015397 -0.208131" quat="0.999639 0.00747313 0.0214229 0.0143958" mass="4.8588" diaginertia="0.0374774 0.0349656 0.00683497"/>
+                <joint name="Knee_L" pos="0 0 0" axis="-1 0 0" range="-2.4435 0" actuatorfrclimited="false" actuatorfrcrange="-222 222" armature="0.269568" frictionloss="2.22"/>
+                <geom size="0.05385 0.0602435 0.23555" pos="-0.01215 0.015253 -0.190467" type="box" conaffinity="0" friction="0.8"/>
+                <body name="l_ankle_cross" pos="0.001 -0.007 -0.3936">
+                  <inertial pos="0 0 0" quat="0.5 0.5 -0.5 0.5" mass="0.1" diaginertia="4.16667e-05 2.83333e-05 2.83333e-05"/>
+                  <joint name="Ankle_P_L" pos="0 0 0" axis="1 0 0" range="-0.5236 0.8727" actuatorfrclimited="false" actuatorfrcrange="-72 72" armature="0.371124" frictionloss="5.6"/>
+                  <geom size="0.005 0.005 0.005" type="box" conaffinity="0" friction="0.8"/>
+                  <body name="l_foot" pos="0 0 -0.0179">
+                    <inertial pos="-0.0088 -0.014819 -0.022493" quat="0.461451 0.535778 -0.535781 0.461459" mass="1.0778" diaginertia="0.00401312 0.00393346 0.00102818"/>
+                    <joint name="Ankle_R_L" pos="0 0 0" axis="0 1 0" range="-0.2618 0.2618" actuatorfrclimited="false" actuatorfrcrange="-72 72" armature="0.613491" frictionloss="7.2"/>
+                    <geom size="0.054686 0.121566 0.0422" pos="-0.0088 -0.034625 -0.002217" type="box" conaffinity="0" friction="0.8"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+        <body name="r_hip_pitch_link" pos="-0.084 0 0.847917">
+          <inertial pos="-0.057476 0.057049 -5.8e-05" quat="0.659709 0.667188 0.22749 0.260561" mass="1.3125" diaginertia="0.00249762 0.00241384 0.00114287"/>
+          <joint name="Hip_F_R" pos="0 0 0" axis="-1 0 0" range="-0.3491 1.5708" actuatorfrclimited="false" actuatorfrcrange="-222 222" armature="0.269568" frictionloss="2.22"/>
+          <geom size="0.057987 0.07005 0.048974" pos="-0.059487 0.038047 8.3e-05" type="box" conaffinity="0" friction="0.8"/>
+          <body name="r_hip_roll_link" pos="-0.069 0 0">
+            <inertial pos="-0.003376 0.018831 -0.076596" quat="0.435242 -0.262324 0.260394 0.820942" mass="1.5837" diaginertia="0.00510074 0.00473251 0.00186777"/>
+            <joint name="Hip_A_R" pos="0 0 0" axis="0 1 0" range="-0.1745 1.0472" actuatorfrclimited="false" actuatorfrcrange="-120 120" armature="0.231219" frictionloss="4.7"/>
+            <geom size="0.055535 0.076949 0.0880715" pos="-0.000463 0.027948 -0.048045" type="box" conaffinity="0" friction="0.8"/>
+            <body name="r_thigh" pos="0.001 0 -0.1305">
+              <inertial pos="0.008506 -0.000412 -0.180456" quat="0.700453 -0.0410091 -0.0429907 0.711221" mass="2.8299" diaginertia="0.0321413 0.0316922 0.0037644"/>
+              <joint name="Hip_R_R" pos="0 0 0" axis="0 0 -1" range="-0.5236 1.5708" actuatorfrclimited="false" actuatorfrcrange="-120 120" armature="0.231219" frictionloss="4.7"/>
+              <geom size="0.0589 0.0489925 0.1544" pos="0.0094 -1.1e-05 -0.152017" type="box" conaffinity="0" friction="0.8"/>
+              <body name="r_shank_foot" pos="0 0 -0.2615">
+                <inertial pos="0.005932 0.015397 -0.208131" quat="0.999639 0.00747313 -0.0214229 -0.0143958" mass="4.8588" diaginertia="0.0374774 0.0349656 0.00683497"/>
+                <joint name="Knee_R" pos="0 0 0" axis="-1 0 0" range="-2.4435 0" actuatorfrclimited="false" actuatorfrcrange="-222 222" armature="0.269568" frictionloss="2.22"/>
+                <geom size="0.05385 0.0602435 0.23555" pos="0.01215 0.015253 -0.190467" type="box" conaffinity="0" friction="0.8"/>
+                <body name="r_ankle_cross" pos="-0.001 -0.007 -0.3936">
+                  <inertial pos="0 0 0" quat="0.5 0.5 -0.5 0.5" mass="0.1" diaginertia="4.16667e-05 2.83333e-05 2.83333e-05"/>
+                  <joint name="Ankle_P_R" pos="0 0 0" axis="1 0 0" range="-0.5236 0.8727" actuatorfrclimited="false" actuatorfrcrange="-72 72" armature="0.371124" frictionloss="5.6"/>
+                  <geom size="0.005 0.005 0.005" type="box" conaffinity="0" friction="0.8"/>
+                  <body name="r_foot" pos="0 0 -0.0179">
+                    <inertial pos="0.0088 -0.014819 -0.022493" quat="0.461458 0.535781 -0.535778 0.461451" mass="1.0778" diaginertia="0.00401313 0.00393346 0.00102818"/>
+                    <joint name="Ankle_R_R" pos="0 0 0" axis="0 -1 0" range="-0.2618 0.2618" actuatorfrclimited="false" actuatorfrcrange="-72 72" armature="0.613491" frictionloss="7.2"/>
+                    <geom size="0.054686 0.121566 0.0422" pos="0.0088 -0.034625 -0.002217" type="box" conaffinity="0" friction="0.8"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <general name="Hip_F_L" joint="Hip_F_L" forcelimited="true" forcerange="-222 222" biastype="affine" gainprm="200" biasprm="0 -200 -5"/>
+    <general name="Hip_F_R" joint="Hip_F_R" forcelimited="true" forcerange="-222 222" biastype="affine" gainprm="200" biasprm="0 -200 -5"/>
+    <general name="waist_yaw" joint="waist_yaw" forcelimited="true" forcerange="-60 60" biastype="affine" gainprm="150" biasprm="0 -150 -10"/>
+    <general name="Hip_A_L" joint="Hip_A_L" forcelimited="true" forcerange="-120 120" biastype="affine" gainprm="150" biasprm="0 -150 -5"/>
+    <general name="Hip_A_R" joint="Hip_A_R" forcelimited="true" forcerange="-120 120" biastype="affine" gainprm="150" biasprm="0 -150 -5"/>
+    <general name="joint1" joint="joint1" forcelimited="true" forcerange="-53 53" biastype="affine" gainprm="150" biasprm="0 -150 -8"/>
+    <general name="joint1L" joint="joint1L" forcelimited="true" forcerange="-53 53" biastype="affine" gainprm="150" biasprm="0 -150 -8"/>
+    <general name="Hip_R_L" joint="Hip_R_L" forcelimited="true" forcerange="-120 120" biastype="affine" gainprm="150" biasprm="0 -150 -5"/>
+    <general name="Hip_R_R" joint="Hip_R_R" forcelimited="true" forcerange="-120 120" biastype="affine" gainprm="150" biasprm="0 -150 -5"/>
+    <general name="joint2" joint="joint2" forcelimited="true" forcerange="-53 53" biastype="affine" gainprm="150" biasprm="0 -150 -8"/>
+    <general name="joint2l" joint="joint2l" forcelimited="true" forcerange="-53 53" biastype="affine" gainprm="150" biasprm="0 -150 -8"/>
+    <general name="Knee_L" joint="Knee_L" forcelimited="true" forcerange="-222 222" biastype="affine" gainprm="200" biasprm="0 -200 -5"/>
+    <general name="Knee_R" joint="Knee_R" forcelimited="true" forcerange="-222 222" biastype="affine" gainprm="200" biasprm="0 -200 -5"/>
+    <general name="joint3" joint="joint3" forcelimited="true" forcerange="-22 22" biastype="affine" gainprm="60" biasprm="0 -60 -3"/>
+    <general name="joint3l" joint="joint3l" forcelimited="true" forcerange="-22 22" biastype="affine" gainprm="60" biasprm="0 -60 -3"/>
+    <general name="Ankle_P_L" joint="Ankle_P_L" forcelimited="true" forcerange="-72 72" biastype="affine" gainprm="40" biasprm="0 -40 -2"/>
+    <general name="Ankle_P_R" joint="Ankle_P_R" forcelimited="true" forcerange="-72 72" biastype="affine" gainprm="40" biasprm="0 -40 -2"/>
+    <general name="joint4" joint="joint4" forcelimited="true" forcerange="-22 22" biastype="affine" gainprm="60" biasprm="0 -60 -3"/>
+    <general name="joint4l" joint="joint4l" forcelimited="true" forcerange="-22 22" biastype="affine" gainprm="60" biasprm="0 -60 -3"/>
+    <general name="Ankle_R_L" joint="Ankle_R_L" forcelimited="true" forcerange="-72 72" biastype="affine" gainprm="40" biasprm="0 -40 -2"/>
+    <general name="Ankle_R_R" joint="Ankle_R_R" forcelimited="true" forcerange="-72 72" biastype="affine" gainprm="40" biasprm="0 -40 -2"/>
+    <general name="joint5" joint="joint5" forcelimited="true" forcerange="-22 22" biastype="affine" gainprm="40" biasprm="0 -40 -2"/>
+    <general name="joint5l" joint="joint5l" forcelimited="true" forcerange="-22 22" biastype="affine" gainprm="40" biasprm="0 -40 -2"/>
+    <general name="joint6" joint="joint6" forcelimited="true" forcerange="-0.73 0.73" biastype="affine" gainprm="10" biasprm="0 -10 -0.4"/>
+    <general name="joint6l" joint="joint6l" forcelimited="true" forcerange="-0.73 0.73" biastype="affine" gainprm="10" biasprm="0 -10 -0.4"/>
+  </actuator>
+</mujoco>
