@@ -6,7 +6,7 @@ import Crescent from "../components/Crescent";
 import Carousel from "../components/Carousel";
 import Shove from "../components/Shove";
 import Window, { OpenLink } from "../components/Window";
-import { photos, social } from "../config";
+import { photos, site, social } from "../config";
 import { experience, projects } from "../data/work";
 
 const role = experience[0];
@@ -73,7 +73,7 @@ export default function Home() {
       <section className="hello">
         <h2>Say hello</h2>
         <p>
-          Come talk to me about robots. I&rsquo;m on{" "}
+          Come talk to me about robots. Email me at <a href={`mailto:${site.email}`}>{site.email}</a>, or find me on{" "}
           {social.map((s, i) => (
             <span key={s.href}>
               {i > 0 && (i === social.length - 1 ? " and " : ", ")}

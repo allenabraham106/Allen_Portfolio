@@ -2,6 +2,7 @@
 
 export const site = {
   name: "Allen Abraham",
+  email: "a4abraha@uwaterloo.ca",
   // Filename in public/, or a full URL
   resumeUrl: "Allen_Resume_Robotics.pdf",
   docsUrl: "https://pioneerhumanoid.ca/",
