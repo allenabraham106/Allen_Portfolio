@@ -19,6 +19,13 @@ export const social = [
  */
 export const photos = [
   {
+    src: "images/pioneer-reveal.jpg",
+    alt: "Allen and a teammate in black hoodies, standing in front of a screen and looking towards the Pioneer humanoid on its hoist",
+    caption: "Me @ WATonomous x OpenAI (first reveal of Pioneer)",
+    width: 854,
+    height: 912,
+  },
+  {
     src: "images/pioneer-with-wilson.jpg",
     alt: "A tilted selfie of two people on either side of the Pioneer humanoid, its white helmet and visor between them",
     caption: "Pioneer with Wilson, WATonomous Team Captain, and me",
